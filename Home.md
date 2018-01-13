@@ -17,9 +17,14 @@ Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsy
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Connector_setup_with_Switch.png]]
 
 ## Anforderungen
-1. Verstärker ein- /ausschalten
+A1. Verstärker ein- /ausschalten
+
    Der RaumfeldSwitch soll in der Lage sein, die Stromzufuhr des HIFI-Verstärkers zu unterbrechen und wieder herzustellen.
+
 2. Audiosignal auswerten
+
 3. Initialskonfigurations mittels Hotspot
+
 4. Konfiguration über die Cloud
+
 5. Status/Statistik in die Cloud 
