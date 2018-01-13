@@ -18,7 +18,7 @@ Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsy
 
 ## Anforderungen
 A1. Verstärker ein- /ausschalten
-    Der RaumfeldSwitch soll in der Lage sein, die Stromzufuhr des HIFI-Verstärkers zu unterbrechen und wieder herzustellen.
+   Der RaumfeldSwitch soll in der Lage sein, die Stromzufuhr des HIFI-Verstärkers zu unterbrechen und wieder herzustellen.
 A2. Audiosignal auswerten
 A3. Initialskonfigurations mittels Hotspot
 A4. Konfiguration über die Cloud
