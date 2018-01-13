@@ -3,7 +3,7 @@
 * [[#einleitung|Einleitung]]
 ** [[#motivation|Motivation]]
 ** [[#idee|Idee]]
-** [[#Anforderungen|Anforderungen]]
+** [[#anforderungen|Anforderungen]]
 
 = Einleitung =
 
@@ -30,3 +30,7 @@ Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsy
 
 '''5. Status/Statistik in die Cloud'''
 :: Der Status, sowie die aktuelle Konfiguration des RaumfeldSwitch soll in der Cloud abgebildet werden.
+
+= Recherche =
+== Hardware ==
+[[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/ESP8266.png]]
