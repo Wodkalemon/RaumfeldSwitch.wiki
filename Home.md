@@ -2,6 +2,7 @@
 - [Einleitung](#einleitung)
   * [Motivation](#motivation)
   * [Idee](#idee)
+  * [Anforderungen](#Anforderungen)
 
 # Einleitung
 
@@ -14,4 +15,11 @@ Um die Musikwiedergabe per Tablet zu starten, muss hierzu zuvor die HIFI-Anlage 
 ## Idee
 Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsystem angeschlossen ist, automatisch ein bzw. auszuschalten. Hierzu soll das Ausgangssignal des Raumfeld Connector überwacht werden, ob eine Musikausgabe vorliegt oder nicht. Zusätzlich soll der RaumfeldSwitch per WLAN an eine Cloudinfrastruktur angebunden werden, um Konfigurationen abzurufen, sowie Statistiken zu übertragen.
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Connector_setup_with_Switch.png]]
-# 
+
+## Anforderungen
+A1. Verstärker ein- /ausschalten
+    Der RaumfeldSwitch soll in der Lage sein, die Stromzufuhr des HIFI-Verstärkers zu unterbrechen und wieder herzustellen.
+A2. Audiosignal auswerten
+A3. Initialskonfigurations mittels Hotspot
+A4. Konfiguration über die Cloud
+A5. Status/Statistik in die Cloud 
