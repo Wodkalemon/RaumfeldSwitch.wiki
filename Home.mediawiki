@@ -30,6 +30,14 @@ Für die gegebenen Anforderungen bietet sich der ESP8266 optimal an. Durch den i
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/ESP8266.png]]
 
 == Software ==
-=== Arduino ===
-
 === AWS IoT ===
+Als Cloud-Infrastruktur bietet sich die IoT-Platform von AWS (Amazon Web Services an). Sie unterstützt die wichtigsten Protokolle und Sicherheitsfeatures für den Aufbau dieses Projekts. Außerdem ist eine Interaktion mit anderen AWS-Diensten geboten, sowie eine automatische Skalierung der Ressourcen.
+
+==== Security ====
+Zur Kommunikation kann der Zugriff über MQTT oder über Websockets auf eine REST-API erfolgen. Die '''Verschlüsselung''' kann bei MQTT über TLS erfolgen und bei der REST-API über HTTPS. Für die '''Authentifizierung''' steht beiden Protokollen der Einsatz von Client-Zertifikaten (X.509) zur Verfügung. Über die REST-API kann auch AWS sigV4 verwendet werden, einer Möglichkeit von AWS HTTPS-Anfragen zu signieren. Für die '''Autorisierung''' steht AWS IAM (Identity and Access Management) zur Verfügung. Hierüber können Benutzern und Gruppen, Berechtigungen sehr feingranular vergeben werden.
+
+==== IoT Schattengerät ====
+
+
+=== Arduino ===
+Die Entwicklung des 8266 erfolgt in Arduino
