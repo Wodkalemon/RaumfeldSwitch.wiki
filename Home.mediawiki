@@ -37,7 +37,44 @@ Als Cloud-Infrastruktur bietet sich die IoT-Platform von AWS (Amazon Web Service
 Zur Kommunikation kann der Zugriff über MQTT oder über Websockets auf eine REST-API erfolgen. Die '''Verschlüsselung''' kann bei MQTT über TLS erfolgen und bei der REST-API über HTTPS. Für die '''Authentifizierung''' steht beiden Protokollen der Einsatz von Client-Zertifikaten (X.509) zur Verfügung. Über die REST-API kann auch AWS sigV4 verwendet werden, einer Möglichkeit von AWS HTTPS-Anfragen zu signieren. Für die '''Autorisierung''' steht AWS IAM (Identity and Access Management) zur Verfügung. Hierüber können Benutzern und Gruppen, Berechtigungen sehr feingranular vergeben werden.
 
 ==== IoT Schattengerät ====
+Eine Besonderheit stellen die Schattengeräte (shadows) von AWS IoT dar. Sie stellen eine virtuelle Version des IoT-Gerätes dar, die den letzten bekannten Zustand enthält. Dadurch können Anwendungen den letzten bekannten Zustand ermitteln, auch wenn das IoT-Gerät offline ist. Zusätzlich kann eine Anwendung den gewünschten Zustand festlegen, den das Gerät haben soll, sobald es wieder online ist. Das Format einer Shadow liegt im JSON-Format vor. Hier kurz erklärt an einem einfachen Beispiel einer smarten Lampe, die über die Cloud ein- und ausgeschaltet werden kann:
+
+Zunächst teilt die smarte Lampe mit, dass sie ausgeschaltet ist. Dies erfolgt in der JSON im Bereich "status/reported". Beim Einsatz von MQTT, published die smarte Lampe die JSON an das Topic "$aws/things/thingName/shadow/update" :
+<source>
+{
+   "status": {
+      "reported": {
+         "lightOn": false
+      }
+   }
+}
+</source>
+
+Nun möchte ein Benutzer per mobile-App  wissen, ob die Lampe eingeschaltet ist. Hierzu kann das MQTT-Topic "$aws/things/thingName/shadow/get" abonniert werden. dadurch erhält der Benutzer die Die JSON, die die Lampe zuvor publiziert hat. Möchte der Benutzer per App die Lampe einschalten wird der gewünschte Zustand in die Shadow eingetragen und an das Topic "$aws/things/thingName/shadow/update" publiziert :
+<source>
+{
+   "status": {
+      "desired": {
+         "lightOn": true
+      }
+   }
+}
+</source>
+
+Die smarte Lampe abonniert das Topic "$aws/things/thingName/shadow/update/delta" und erfährt so alle gewünschten Änderungen. Wenn die Lampe das Licht eingeschaltet hat, bestätigt Sie das Einschalten, in dem Sie den neuen Status publiziert und gewünschten Status löscht. Hierzu publiziert sie folgende JSON an das Topic "$aws/things/thingName/shadow/update" : 
+<source>
+{
+   "status": {
+      "reported": {
+         "lightOn": true
+      },
+      "desired": null
+   }
+}
+</source>
 
 
 === Arduino ===
-Die Entwicklung des 8266 erfolgt in Arduino
+Die Entwicklung auf dem ESP 8266 erfolgt in Arduino. Es existieren Bibliotheken für die WLAN-Kommunikation, die eine einfache Verbindungsherstellung zum einem Wlan-Netzwerk erlauben, aber auch Erstellung eines Access-Points ermöglichen.
+
+Auch für die Kommunikation mit der AWS-IoT-Infrastruktur existieren Beispiele. Die Recherche hat ergeben, dass der Zugriff auf die AWS-Iot-Cloud hauptsächlich über Websockets statt MQTT erfolgt, was mit der eingeschränkten Verschlüsselungsmöglichkeit des ESP via TLS 1.2. Daher werden Websockets über HTTPS verwendet.
