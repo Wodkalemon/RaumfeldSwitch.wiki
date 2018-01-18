@@ -86,3 +86,5 @@ Am Cinch-Ausgang des Raumfeld Connector wurden Spannungen bis zu ????V gemessen.
 
 Für die Auswertung des Audiosignals sind die Schwankungen zu stark, um Rückschlüsse auf die Lautstärke zu messen. Dennoch kann klar zwischen Musikwiedergabe und keiner unterschieden werden. 
 
+
+= Implementierung =
