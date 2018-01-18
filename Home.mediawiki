@@ -80,4 +80,9 @@ Die Entwicklung auf dem ESP 8266 erfolgt in Arduino. Es existieren Bibliotheken 
 Auch für die Kommunikation mit der AWS-IoT-Infrastruktur existieren Beispiele. Die Recherche hat ergeben, dass der Zugriff auf die AWS-Iot-Cloud hauptsächlich über Websockets statt MQTT erfolgt, was mit der eingeschränkten Verschlüsselungsmöglichkeit des ESP via TLS 1.2. Daher werden Websockets über HTTPS verwendet.
 
 == Analyse Audiosignal ==
-Da 
+Da Audiosignal, welches über Cinch übertragen wird, wird mit Wechselspannung übertragen. Der Bezugspegel in der Tontechnik beträgt 1V. Die Vollaussteuerung bei Konsumertechnik beträgt -10dbV, was 0,316V entspricht (http://www.sengpielaudio.com/Rechner-db-volt.htm). Einige Pegel im professionellen Studiobereich können bis zu 1,55V erreichen. 
+
+Am Cinch-Ausgang des Raumfeld Connector wurden Spannungen bis zu ????V gemessen. Dabei der wurden extreme unterschiede bei unterschiedlicher Musik festgestellt, trotz gleichbleibender Lautstärke. Bei der einer Lautstärke zwischen 0%-40% war nahezu kein Unterschied mehr messbar.
+
+Für die Auswertung des Audiosignals sind die Schwankungen zu stark, um Rückschlüsse auf die Lautstärke zu messen. Dennoch kann klar zwischen Musikwiedergabe und keiner unterschieden werden. 
+
