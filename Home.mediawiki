@@ -50,7 +50,7 @@ Zunächst teilt die smarte Lampe mit, dass sie ausgeschaltet ist. Dies erfolgt i
 }
 </source>
 
-Nun möchte ein Benutzer per mobile-App  wissen, ob die Lampe eingeschaltet ist. Hierzu kann das MQTT-Topic "$aws/things/thingName/shadow/get" abonniert werden. dadurch erhält der Benutzer die Die JSON, die die Lampe zuvor publiziert hat. Möchte der Benutzer per App die Lampe einschalten wird der gewünschte Zustand in die Shadow eingetragen und an das Topic "$aws/things/thingName/shadow/update" publiziert :
+Nun möchte ein Benutzer per mobile-App  wissen, ob die Lampe eingeschaltet ist. Hierzu kann das MQTT-Topic "$aws/things/thingName/shadow/get" abonniert werden. Dadurch erhält der Benutzer die JSON, die die Lampe zuvor publiziert hat. Möchte der Benutzer per App die Lampe einschalten wird der gewünschte Zustand in die Shadow eingetragen und an das Topic "$aws/things/thingName/shadow/update" publiziert :
 <source>
 {
    "status": {
@@ -61,7 +61,7 @@ Nun möchte ein Benutzer per mobile-App  wissen, ob die Lampe eingeschaltet ist.
 }
 </source>
 
-Die smarte Lampe abonniert das Topic "$aws/things/thingName/shadow/update/delta" und erfährt so alle gewünschten Änderungen. Wenn die Lampe das Licht eingeschaltet hat, bestätigt Sie das Einschalten, in dem Sie den neuen Status publiziert und gewünschten Status löscht. Hierzu publiziert sie folgende JSON an das Topic "$aws/things/thingName/shadow/update" : 
+Die smarte Lampe abonniert das Topic "$aws/things/thingName/shadow/update/delta" und erfährt so alle gewünschten Änderungen. Wenn die Lampe das Licht eingeschaltet hat, bestätigt sie das Einschalten, in dem sie den neuen Status publiziert und den gewünschten Status löscht. Hierzu publiziert sie folgende JSON an das Topic "$aws/things/thingName/shadow/update" : 
 <source>
 {
    "status": {
