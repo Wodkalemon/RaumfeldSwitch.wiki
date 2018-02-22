@@ -16,7 +16,7 @@ Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsy
 :: Das Audiosignal des Chinch-Steckers soll ausgewertet werden, sodass der RaumfeldSwitch zwischen Musikwiedergabe und keiner Musikwiedergabe unterscheiden kann. Wenn möglich, soll daraus die Lautstärke abgeleitet werden können.
 
 '''3. Initialskonfigurations mittels Hotspot'''
-:: Um den RaumfeldSwitch mit der Cloud zu verbinden, so dem Benutzer die Möglichkeit geboten werden, die WLan-Zugangsdaten über ein Webinterface einzutragen.
+:: Um den RaumfeldSwitch mit der Cloud zu verbinden, soll dem Benutzer die Möglichkeit geboten werden, die WLan-Zugangsdaten über ein Webinterface einzutragen.
 
 '''4. Konfiguration über die Cloud'''
 :: Konfigurationen des RaumfeldSwitch, wie zum Beispiel dauerhafte Stromzufuhr, sollen per Cloud möglich sein.
