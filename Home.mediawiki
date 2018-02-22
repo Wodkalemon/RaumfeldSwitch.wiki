@@ -88,3 +88,7 @@ Für die Auswertung des Audiosignals sind die Schwankungen zu stark, um Rücksch
 
 
 = Implementierung =
+== Hardware ==
+[[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Hardware.png]]
+== Software ==
+
