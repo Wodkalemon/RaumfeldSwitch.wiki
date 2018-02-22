@@ -16,7 +16,7 @@ Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsy
 :: Das Audiosignal des Chinch-Steckers soll ausgewertet werden, sodass der RaumfeldSwitch zwischen Musikwiedergabe und keiner Musikwiedergabe unterscheiden kann. Wenn möglich, soll daraus die Lautstärke abgeleitet werden können.
 
 '''3. Initialskonfigurations mittels Hotspot'''
-:: Um den RaumfeldSwitch mit der Cloud zu verbinden, soll dem Benutzer die Möglichkeit geboten werden, die WLan-Zugangsdaten über ein Webinterface einzutragen.
+:: Um den RaumfeldSwitch mit der Cloud zu verbinden, soll dem Benutzer die Möglichkeit geboten werden, die WLAN-Zugangsdaten über ein Webinterface einzutragen.
 
 '''4. Konfiguration über die Cloud'''
 :: Konfigurationen des RaumfeldSwitch, wie zum Beispiel dauerhafte Stromzufuhr, sollen per Cloud möglich sein.
@@ -26,18 +26,18 @@ Der RaumfeldSwitch soll dabei helfen einen Vertärker, welcher an ein Raumfeldsy
 
 = Recherche =
 == Hardware ==
-Für die gegebenen Anforderungen bietet sich der ESP8266 optimal an. Durch den integrierten WLAN-Chip, ist eine Cloud-Anbindung möglich (Anforderung 4,5). Der WLAN-Chip ermöglicht es auch als Hotspot betrieben wird, wodurch er für die Initialkonfiguration genutzt werden kann (Anforderung 3). Der Analoge I/O-Pin kann dazu genutzt werden das Chinch-Audiosignal auszuwerten (Anforderung 2). 8 weitere digitale I/O-Pins sind mehr als ausreichend für Buttons und LEDs. Über die I/O-Pins kann auch ein Relais geschaltet werden, um die Stromversorgung der HIFI-Anlage zu unterbrechen bzw. wieder herzustellen (Anforderung 1).
+Für die gegebenen Anforderungen bietet sich der ESP8266 optimal an. Durch den integrierten WLAN-Chip, ist eine Cloud-Anbindung möglich (Anforderung 4, 5). Der WLAN-Chip ermöglicht es auch als Hotspot betrieben zu werden, wodurch er für die Initialkonfiguration genutzt werden kann (Anforderung 3). Der analoge I/O-Pin kann dazu genutzt werden das Chinch-Audiosignal auszuwerten (Anforderung 2). 8 weitere digitale I/O-Pins sind mehr als ausreichend für Buttons und LEDs. Über die I/O-Pins kann auch ein Relais geschaltet werden, um die Stromversorgung der HIFI-Anlage zu unterbrechen bzw. wieder herzustellen (Anforderung 1).
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/ESP8266.png]]
 
 == Software ==
 === AWS IoT ===
-Als Cloud-Infrastruktur bietet sich die IoT-Platform von AWS (Amazon Web Services an). Sie unterstützt die wichtigsten Protokolle und Sicherheitsfeatures für den Aufbau dieses Projekts. Außerdem ist eine Interaktion mit anderen AWS-Diensten geboten, sowie eine automatische Skalierung der Ressourcen.
+Als Cloud-Infrastruktur bietet sich die IoT-Plattform von AWS (Amazon Web Services) an. Sie unterstützt die wichtigsten Protokolle und Sicherheitsfeatures für den Aufbau dieses Projekts. Außerdem ist eine Interaktion mit anderen AWS-Diensten geboten, sowie eine automatische Skalierung der Ressourcen.
 
 ==== Security ====
 Zur Kommunikation kann der Zugriff über MQTT oder über Websockets auf eine REST-API erfolgen. Die '''Verschlüsselung''' kann bei MQTT über TLS erfolgen und bei der REST-API über HTTPS. Für die '''Authentifizierung''' steht beiden Protokollen der Einsatz von Client-Zertifikaten (X.509) zur Verfügung. Über die REST-API kann auch AWS sigV4 verwendet werden, einer Möglichkeit von AWS HTTPS-Anfragen zu signieren. Für die '''Autorisierung''' steht AWS IAM (Identity and Access Management) zur Verfügung. Hierüber können Benutzern und Gruppen, Berechtigungen sehr feingranular vergeben werden.
 
 ==== IoT Schattengerät ====
-Eine Besonderheit stellen die Schattengeräte (shadows) von AWS IoT dar. Sie stellen eine virtuelle Version des IoT-Gerätes dar, die den letzten bekannten Zustand enthält. Dadurch können Anwendungen den letzten bekannten Zustand ermitteln, auch wenn das IoT-Gerät offline ist. Zusätzlich kann eine Anwendung den gewünschten Zustand festlegen, den das Gerät haben soll, sobald es wieder online ist. Das Format einer Shadow liegt im JSON-Format vor. Hier kurz erklärt an einem einfachen Beispiel einer smarten Lampe, die über die Cloud ein- und ausgeschaltet werden kann:
+Eine Besonderheit stellen die Schattengeräte (shadows) von AWS IoT dar. Sie stellen eine virtuelle Version eines IoT-Gerätes dar, die den letzten bekannten Zustand enthalten. Dadurch können externe Anwendungen den letzten bekannten Zustand ermitteln, auch wenn das IoT-Gerät offline ist. Zusätzlich kann eine Anwendung den gewünschten Zustand festlegen, den das Gerät haben soll, sobald es wieder online ist. Das Format einer Shadow liegt im JSON-Format vor. Hier kurz erklärt an einem einfachen Beispiel einer smarten Lampe, die über die Cloud ein- und ausgeschaltet werden kann:
 
 Zunächst teilt die smarte Lampe mit, dass sie ausgeschaltet ist. Dies erfolgt in der JSON im Bereich "status/reported". Beim Einsatz von MQTT, published die smarte Lampe die JSON an das Topic "$aws/things/thingName/shadow/update" :
 <source>
