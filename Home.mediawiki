@@ -89,6 +89,7 @@ Für die Auswertung des Audiosignals sind die Schwankungen zu stark, um Rücksch
 
 = Implementierung =
 == Hardware ==
+An den ESP8266 werden 2 LEDs angeschlossen: Eine LED signalisiert, ob der RaumfeldSwitch sich im Konfigurationsmodus befindet. Leuchtet die LED, so ist der RaumfeldSwitch nicht mit dem WLAN verbunden und schaltet in den Hotspot-Modus. Die zweite LED signalisiert, ob der HIFI-Verstärker mit Strom versorgt wird. Da im Rahmen des Hochschulprojektes nicht mit hohen Spannungen gearbeitet werden soll, wird kein Relais geschaltet, sondern lediglich das Funktionsprinzip mittels LED vermittelt werden.
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Hardware.png]]
 == Software ==
 
