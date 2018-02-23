@@ -90,14 +90,14 @@ Für die Auswertung des Audiosignals sind die Schwankungen zu stark, um Rücksch
 = Implementierung =
 == Hardware ==
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Hardware.png]]
-An den ESP8266 werden 2 LEDs angeschlossen: Eine LED signalisiert, ob der RaumfeldSwitch sich im Konfigurationsmodus befindet. Leuchtet die LED, so ist der RaumfeldSwitch mit einem WLAN verbunden, ansonsten schaltet er in den Hotspot-Modus. Die zweite LED signalisiert, ob der HIFI-Verstärker mit Strom versorgt wird. Da im Rahmen des Hochschulprojektes nicht mit hohen Spannungen gearbeitet werden soll, wird kein Relais geschaltet, sondern lediglich das Funktionsprinzip mittels LED vermittelt.
+An den ESP8266 werden '''2 LEDs''' angeschlossen: Eine LED signalisiert, ob der RaumfeldSwitch sich im Konfigurationsmodus befindet. Leuchtet die LED, so ist der RaumfeldSwitch mit einem WLAN verbunden, ansonsten schaltet er in den Hotspot-Modus. Die zweite LED signalisiert, ob der HIFI-Verstärker mit Strom versorgt wird. Da im Rahmen des Hochschulprojektes nicht mit hohen Spannungen gearbeitet werden soll, wird kein Relais geschaltet, sondern lediglich das Funktionsprinzip mittels LED vermittelt.
 
-Zusätzlich sind 2 Buttons angebracht: Der erste Button dient dazu, den ESP zu initialisieren und in den Konfigurationsmodus zu schalten. Der zweite Button aktiviert den AlwaysOn-Modus. Dabei wird die Stromzufuhr dauerhaft eingeschaltet, unabhängig vom Chinch-Eingangssignal.
+Zusätzlich sind '''2 Buttons''' angebracht: Der erste Button dient dazu, den ESP zu initialisieren und in den Konfigurationsmodus zu schalten. Der zweite Button aktiviert den AlwaysOn-Modus. Dabei wird die Stromzufuhr dauerhaft eingeschaltet, unabhängig vom Chinch-Eingangssignal.
 
-Um das Audiosignal von Wechselstrom in Gleichstrom umzuwandeln wir ein Einweggleichrichter, bestehen aus einer Diode, Kondensator und Widerstand eingesetzt. Die Diode sorgt dafür, dass nur die positive Halbwelle der Wechselspannung durchgelassen wird (siehe Abbildung). Der Kondensator und der Widerstand sorgen dafür, dass das Signal geglättet wird.
+Um das Audiosignal von Wechselstrom in Gleichstrom umzuwandeln wir ein '''Einweg-Gleichrichter''', bestehen aus einer Diode, Kondensator und Widerstand eingesetzt. Die Diode sorgt dafür, dass nur die positive Halbwelle der Wechselspannung durchgelassen wird (siehe Abbildung). Der Kondensator und der Widerstand sorgen dafür, dass das Signal geglättet wird.
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Einweg-Gleichrichter.png]]
 
-Zusätzlich ist noch ein Spannungsteiler hinter den Gleichrichter geschaltet, um die Spannung auf ein drittel zu reduzieren. Dies reduziert zwar die Genauigkeit der ausgelesenen Spannung, verhindert aber, dass bei Spannungen über 1V der ESP beschädigt wird.
+Zusätzlich ist noch ein '''Spannungsteiler''' hinter den Gleichrichter geschaltet, um die Spannung auf ein drittel zu reduzieren. Dies reduziert zwar die Genauigkeit der ausgelesenen Spannung, verhindert aber, dass bei Spannungen über 1V der ESP beschädigt wird.
 
 == Software ==
 
