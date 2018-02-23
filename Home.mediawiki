@@ -94,8 +94,21 @@ An den ESP8266 werden 2 LEDs angeschlossen: Eine LED signalisiert, ob der Raumfe
 
 Zusätzlich sind 2 Buttons angebracht: Der erste Button dient dazu, den ESP zu initialisieren und in den Konfigurationsmodus zu schalten. Der zweite Button aktiviert den AlwaysOn-Modus. Dabei wird die Stromzufuhr dauerhaft eingeschaltet, unabhängig vom Chinch-Eingangssignal.
 
-Um das Audiosignal von Wechselstrom in Gleichstrom umzuwandeln wir ein Einweggleichrichter, bestehen aus einer Diode, Kondensator und Wiederstand eingesetzt. Der 
-
+Um das Audiosignal von Wechselstrom in Gleichstrom umzuwandeln wir ein Einweggleichrichter, bestehen aus einer Diode, Kondensator und Widerstand eingesetzt. Die Diode sorgt dafür, dass nur die positive Halbwelle der Wechselspannung durchgelassen wird (siehe Abbildung). Der Kondensator und der Widerstand sorgen dafür, dass das Signal geglättet wird.
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Einweg-Gleichrichter.png]]
+
+Zusätzlich ist noch ein Spannungsteiler hinter den Gleichrichter geschaltet, um die Spannung auf ein drittel zu reduzieren. Dies reduziert zwar die Genauigkeit der ausgelesenen Spannung, verhindert aber, dass bei Spannungen über 1V der ESP beschädigt wird.
+
 == Software ==
+
+=== Initialkonfiguration === 
+
+=== AWS-Anbindung === 
+
+=== Ablauf === 
+
+== Test und Evaluation ==
+
+== Fazit und Ausblick == 
+
 
