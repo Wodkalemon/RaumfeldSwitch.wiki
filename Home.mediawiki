@@ -89,12 +89,13 @@ Für die Auswertung des Audiosignals sind die Schwankungen zu stark, um Rücksch
 
 = Implementierung =
 == Hardware ==
-An den ESP8266 werden 2 LEDs angeschlossen: Eine LED signalisiert, ob der RaumfeldSwitch sich im Konfigurationsmodus befindet. Leuchtet die LED, so ist der RaumfeldSwitch nicht mit dem WLAN verbunden und schaltet in den Hotspot-Modus. Die zweite LED signalisiert, ob der HIFI-Verstärker mit Strom versorgt wird. Da im Rahmen des Hochschulprojektes nicht mit hohen Spannungen gearbeitet werden soll, wird kein Relais geschaltet, sondern lediglich das Funktionsprinzip mittels LED vermittelt werden.
-
-Zusätzlich sind 2 Buttons angebracht: Der erste Button dient dazu, den ESP zu initialisieren und in den Konfigurationsmodus zu schalten. Der zweite Button aktiviert den alwaysOn-Modus. Dabei wird die Stromzufuhr dauerhaft eingeschaltet, unabhängig vom Chinch-Eingangssignal.
-
-Um das Au
-
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Hardware.png]]
+An den ESP8266 werden 2 LEDs angeschlossen: Eine LED signalisiert, ob der RaumfeldSwitch sich im Konfigurationsmodus befindet. Leuchtet die LED, so ist der RaumfeldSwitch mit einem WLAN verbunden, ansonsten schaltet er in den Hotspot-Modus. Die zweite LED signalisiert, ob der HIFI-Verstärker mit Strom versorgt wird. Da im Rahmen des Hochschulprojektes nicht mit hohen Spannungen gearbeitet werden soll, wird kein Relais geschaltet, sondern lediglich das Funktionsprinzip mittels LED vermittelt.
+
+Zusätzlich sind 2 Buttons angebracht: Der erste Button dient dazu, den ESP zu initialisieren und in den Konfigurationsmodus zu schalten. Der zweite Button aktiviert den AlwaysOn-Modus. Dabei wird die Stromzufuhr dauerhaft eingeschaltet, unabhängig vom Chinch-Eingangssignal.
+
+Um das Audiosignal von Wechselstrom in Gleichstrom umzuwandeln wir ein Einweggleichrichter, bestehen aus einer Diode, Kondensator und Wiederstand eingesetzt. Der 
+
+[[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Einweg-Gleichrichter.png]]
 == Software ==
 
