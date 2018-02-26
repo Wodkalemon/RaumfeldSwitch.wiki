@@ -178,11 +178,16 @@ Bevor sich der ESP mit der AWS-Cloud verbinden kann muss die WLAN-Konfiguration 
 
 
 === Ablauf === 
+Während der Setup-Phase, wird der WifiManager gestartet und versucht sich mit dem letzten WLAN zu verbinden. Die WLAN Zugangsdaten werden im EEPROM gespeichert. Sollten keine WLAN-Informationen im EEPROM hinterlegt sein oder die Anmeldung fehlschlagen, dann wechselt der WifiManager in den AccessPoint-Modus und wartet auf die WLAN-Zugangsdaten des Benutzer. Sobald dies erfolg ist, wird die letzte Konfiguration des RaumfeldSwitch aus dem EEPORM geladen. Anschließend wird über das MQTT-Topic "$aws/things/ESP8266/shadow/get" die letzte Konfiguration geladen. Damit wird kontrolliert, ob seid dem letzten Start Konfigurationsänderungen durch andere Anwendungen vorliegen. Falls, ja, werden diese angewandt und im EEPROM gespeichert.
+
+In der Loop-Phase wird das Topic "$aws/things/thingName/shadow/update" abonniert. Wenn Änderungen vorliegen, wird die Konfiguration angepasst,und im EEPROM gespeichert. Anschließend wird das Audiosignal ausgewertet. Hierbei wird der Höchstwert von 100 Spannungsmessungen ermittelt. Überschreitet der gemessene Wert den Schwelwert aus der AWS-Cloud, so wird die rote LED eingeschaltet. Sobald der Schwellwert unterschritten wird und das konfigurierte Delay überschreitet, wird die LED wieder abgeschaltet. 
+
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Ablaufdiagramm.png]]
 
-
 == Test und Evaluation ==
+Beim Test des Raumfeld Switch, wurde schnell sichtbar, das die Auswertung des Audiosignals keinen statistischen Mehrwert bietet. Es ist dennoch klar erkennbar, ob eine Audiowiedergabe stattfindet oder nicht. Problematisch wird es, wenn die Lautstärke unter 50% liegt. Mit der aktuellen Hardwarekonfiguration lässt sich kein Spannungsunterschied zum ausgeschalteten Zustand ermitteln. 
 
+Abgesehen vom Upload einer Statistik in die Cloud, wurden alle Anforderungen an das Projekt erfüllt. Über eine Initialkonfiguration mit dem WifiManager, wird der RaumfeldSwitch an die Cloud angebunden (Anforderung 3). Durch die Auswertung der Spannung des Audio-Signals (Anforderung 2)lässt sich mittels eines Schwellwertes ein Verstärker ein-/ausschlaten (Anforderung 1). Das festlegen des Schwellwertes, sowie weitere Einstellung können über die AWS-Cloud vorgenommen werden (Anforderung 5). Bei jeder Konfigurationsänderung, bestätigt der RaumfeldSwitch die Änderung durch hochladen seines aktuellen Status (Anforderung 5).
 == Fazit und Ausblick == 
 
 
