@@ -103,6 +103,76 @@ Zusätzlich ist noch ein '''Spannungsteiler''' hinter den Gleichrichter geschalt
 === AWS-Anbindung ===
 Für die Anbindung an die AWS-IoT-Cloud wurde die Implementierung [https://github.com/odelot/aws-mqtt-websockets aws-mqtt-websockets] verwendet. Diese bietet die Möglichkeit MQTT über Websockets zu verwenden. Der Datenverkehr wird mittels HTTPS verschlüsselt. Die Autorisierung erfolgt mit sigV4. Wie bereits in Abschnitt '''IoT-Schattengeräte''' beschrieben, werden die Schattengeräte im JSON-Format auf AWS-Topics gemapped.
 
+Für die Anbindung sind generell 3 Schritte notwendig. Zunächst wird das Delta-Topic abonniert, über welches der RaumfeldSwitch über alles konfigurationsänderungen informiert wird:
+<source>
+void subscribeUpdateDelta () {
+   //subscript to a topic
+    int rc = client->subscribe(awsTopicUpdateDelta, MQTT::QOS0, messageArrivedUpdateDelta);
+    if (rc != 0) {
+      Serial.print("rc from MQTT subscribe is ");
+      Serial.println(rc);
+      return;
+    }
+    Serial.println("MQTT subscribed");
+}
+</source>
+
+Wenn eine Konfigurationsänderung vorgenommen wurde, wird die Funktion ''messageArrivedUpdateDelta'' aufgerufen, welche die Änderung anwendet und im EEPROM sichert:
+<source>
+void messageArrivedUpdateDelta(MQTT::MessageData& md) {
+  MQTT::Message &message = md.message;
+  printMessage(md.message);
+  
+  char* msg = new char[message.payloadlen+1]();
+  memcpy (msg,message.payload,message.payloadlen);
+
+  StaticJsonBuffer<600> jsonBuffer;
+  JsonObject& root = jsonBuffer.parseObject(msg);
+
+  if (!root.success()) {
+    Serial.println("Error: Failed to dezerialize JSON!");
+  }
+  
+  JsonObject& state = root["state"];
+  saveDesired(state);
+  sendUpdateDesiredMessage();
+
+  printVariables();
+    
+  delete msg;
+}
+</source>
+
+Anschließend wird mit der Funktion ''sendUpdateDesiredMessage'' die Übernahme der Konfigurationsänderung bestätigt:
+
+<source>
+
+void sendUpdateDesiredMessage () {
+    //send a message
+    MQTT::Message message;
+    char buf[200];
+    
+    StaticJsonBuffer<700> jsonBuffer;
+    JsonObject& root = jsonBuffer.createObject();
+    JsonObject& state = root.createNestedObject("state");
+    JsonObject& state_reported = state.createNestedObject("reported");
+    state_reported["inputLevel"] = inputLevel;
+    state_reported["threshold"] = threshold;
+    state_reported["alwaysOn"] = alwaysOn;
+    state_reported["delayOff"] = delayOff;
+   
+    state["desired"] = (char*)0;
+    root.printTo(buf);
+    
+    message.qos = MQTT::QOS0;
+    message.retained = false;
+    message.dup = false;
+    message.payload = (void*)buf;
+    message.payloadlen = strlen(buf)+1;
+    int rc = client->publish(awsTopicUpdate, message); 
+}
+</source>
+
 === Initialkonfiguration === 
 Bevor sich der ESP mit der AWS-Cloud verbinden kann muss die WLAN-Konfiguration durch den Benutzer erfolgen. Hierzu wird [https://github.com/tzapu/WiFiManager WifiManager] eingesetzt. Durch den einfachen Befehl wifiManager.autoConnect wird der WLAN-Chip in den AccessPoint-Modus versetzt und erstellt ein WLAN namens ''RaumfeldSwitch''. Verbindet sich ein Benutzer mit dem WLAN, so wird er dank des Captive Portals automatisch auf die Seite weitergeleitet, wo er die WLAN-Zugansdaten eingeben kann, mit welchen der ESP sich verbinden soll. Anschließend wird der AccesPoint-Modus beendet und die Verbindung mit dem WLAN hergestellt.
 
