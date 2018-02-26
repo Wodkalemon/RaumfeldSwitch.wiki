@@ -184,10 +184,12 @@ In der Loop-Phase wird das Topic "$aws/things/thingName/shadow/update" abonniert
 
 [[https://github.com/Wodkalemon/RaumfeldSwitch/raw/master/wiki/Ablaufdiagramm.png]]
 
-== Test und Evaluation ==
+= Test und Evaluation =
 Beim Test des Raumfeld Switch, wurde schnell sichtbar, das die Auswertung des Audiosignals keinen statistischen Mehrwert bietet. Es ist dennoch klar erkennbar, ob eine Audiowiedergabe stattfindet oder nicht. Problematisch wird es, wenn die Lautstärke unter 50% liegt. Mit der aktuellen Hardwarekonfiguration lässt sich kein Spannungsunterschied zum ausgeschalteten Zustand ermitteln. 
 
-Abgesehen vom Upload einer Statistik in die Cloud, wurden alle Anforderungen an das Projekt erfüllt. Über eine Initialkonfiguration mit dem WifiManager, wird der RaumfeldSwitch an die Cloud angebunden (Anforderung 3). Durch die Auswertung der Spannung des Audio-Signals (Anforderung 2)lässt sich mittels eines Schwellwertes ein Verstärker ein-/ausschlaten (Anforderung 1). Das festlegen des Schwellwertes, sowie weitere Einstellung können über die AWS-Cloud vorgenommen werden (Anforderung 5). Bei jeder Konfigurationsänderung, bestätigt der RaumfeldSwitch die Änderung durch hochladen seines aktuellen Status (Anforderung 5).
-== Fazit und Ausblick == 
+Abgesehen vom Upload einer Statistik in die Cloud, wurden alle Anforderungen an das Projekt erfüllt. Über eine Initialkonfiguration mit dem WifiManager, wird der RaumfeldSwitch an die Cloud angebunden (Anforderung 3). Durch die Auswertung der Spannung des Audio-Signals (Anforderung 2)lässt sich mittels eines Schwellwertes ein Verstärker ein-/ausschalten (Anforderung 1). Das festlegen des Schwellwertes, sowie weitere Einstellung können über die AWS-Cloud vorgenommen werden (Anforderung 5). Bei jeder Konfigurationsänderung, bestätigt der RaumfeldSwitch die Änderung durch hochladen seines aktuellen Status (Anforderung 5).
+
+= Fazit und Ausblick = 
+Durch den RaumfeldSwitch ist es möglich traditionelle HIFI-Systeme in das Raumfeld-System aufzunehmen, ohne manuell das HIFI-System ein- und auszuschalten. Durch die Cloud-Anbindung können Konfigurationsänderungen Komfortabel über Anwendungen konfiguriert werden. Hierzu sind Implementierungen als mobile Apps denkbar. Aber auch eine Integration in bestehende Anwendungen wäre denkbar. Beispielsweise beschäftigen sich einige Projekte mit der Integration und Steuerung von Raumfeld Geräten, zum Beispiel das Projekt [https://github.com/ChriD/node-raumserver node-raumserver]. Statt das Audio-Signal auszuwerten oder eine eigene App zu entwickeln, wäre eine Integration in diese Projekte denkbar. 
 
 
