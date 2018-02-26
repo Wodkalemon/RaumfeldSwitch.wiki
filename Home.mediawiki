@@ -100,14 +100,16 @@ Um das Audiosignal von Wechselstrom in Gleichstrom umzuwandeln wir ein '''Einweg
 Zusätzlich ist noch ein '''Spannungsteiler''' hinter den Gleichrichter geschaltet, um die Spannung auf ein drittel zu reduzieren. Dies reduziert zwar die Genauigkeit der ausgelesenen Spannung, verhindert aber, dass bei Spannungen über 1V der ESP beschädigt wird.
 
 == Software ==
-Für die Anbindung an die AWS-IoT-Cloud wurde die Bilbiothek ???? verwendet. Diese bietet die Möglichkeit MQTT über Websockets zu verwenden. Der Datenverkehr wird mittels HTTPS verschlüsselt. Die Autorisierung erfolgt mit sigV4. Wie bereits in Abschnitt '''IoT-Schattengeräte''' beschrieben, werden die Schattengeräte im JSON-Format auf AWS-Topics gemapped.
+=== AWS-Anbindung ===
+Für die Anbindung an die AWS-IoT-Cloud wurde die Implementierung [[aws-mqtt-websockets][https://github.com/odelot/aws-mqtt-websockets]] verwendet. Diese bietet die Möglichkeit MQTT über Websockets zu verwenden. Der Datenverkehr wird mittels HTTPS verschlüsselt. Die Autorisierung erfolgt mit sigV4. Wie bereits in Abschnitt '''IoT-Schattengeräte''' beschrieben, werden die Schattengeräte im JSON-Format auf AWS-Topics gemapped.
 
+=== Initialkonfiguration === 
 Bevor sich der ESP mit der AWS-Cloud verbinden kann muss die WLAN-Konfiguration durch den Benutzer erfolgen. Hierzu wird [[WifiManager][https://github.com/tzapu/WiFiManager]] eingesetzt. Durch den einfachen Befehl wifiManager.autoConnect wird der WLAN-Chip in den AccessPoint-Modus versetzt und erstellt ein WLAN namens ''RaumfeldSwitch''. Verbindet sich ein Benutzer mit dem WLAN, so wird er dank des Captive Portals automatisch auf die Seite weitergeleitet, wo er die WLAN-Zugansdaten eingeben kann, mit welchen der ESP sich verbinden soll. Anschließend wird der AccesPoint-Modus beendet und die Verbindung mit dem WLAN hergestellt.
 
 
-=== Initialkonfiguration === 
 
-=== AWS-Anbindung === 
+
+
 
 === Ablauf === 
 
