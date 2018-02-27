@@ -80,7 +80,7 @@ Die Entwicklung auf dem ESP 8266 erfolgt in Arduino. Es existieren Bibliotheken 
 Auch für die Kommunikation mit der AWS-IoT-Infrastruktur existieren Beispiele. Die Recherche hat ergeben, dass der Zugriff auf die AWS-Iot-Cloud hauptsächlich über Websockets statt MQTT erfolgt, was mit der eingeschränkten Verschlüsselungsmöglichkeit des ESP via TLS 1.2 zu tun hat. Daher werden Websockets über HTTPS verwendet.
 
 == Analyse Audiosignal ==
-Da Audiosignal, welches über Cinch übertragen wird, wird mit Wechselspannung übertragen. Der Bezugspegel in der Tontechnik beträgt 1V. Die Vollaussteuerung bei Konsumertechnik beträgt -10dbV, was 0,316V entspricht (http://www.sengpielaudio.com/Rechner-db-volt.htm). Einige Pegel im professionellen Studiobereich können bis zu 1,55V erreichen. 
+Das Audiosignal, welches über Cinch übertragen wird, wird mit Wechselspannung übertragen. Der Bezugspegel in der Tontechnik beträgt 1V. Die Vollaussteuerung bei Konsumertechnik beträgt -10dbV, was 0,316V entspricht (http://www.sengpielaudio.com/Rechner-db-volt.htm). Einige Pegel im professionellen Studiobereich können bis zu 1,55V erreichen. 
 
 Am Cinch-Ausgang des Raumfeld Connector wurden Spannungen bis zu 0,95V gemessen. Dabei wurden extreme Unterschiede bei unterschiedlicher Musik festgestellt, trotz gleichbleibender Lautstärke. Bei einer Lautstärke zwischen 0%-40% war nahezu kein Unterschied mehr messbar.
 
@@ -103,7 +103,7 @@ Zusätzlich ist noch ein '''Spannungsteiler''' hinter den Gleichrichter geschalt
 === AWS-Anbindung ===
 Für die Anbindung an die AWS-IoT-Cloud wurde die Implementierung [https://github.com/odelot/aws-mqtt-websockets aws-mqtt-websockets] verwendet. Diese bietet die Möglichkeit MQTT über Websockets zu verwenden. Der Datenverkehr wird mittels HTTPS verschlüsselt. Die Autorisierung erfolgt mit sigV4. Wie bereits in Abschnitt '''IoT-Schattengeräte''' beschrieben, werden die Schattengeräte im JSON-Format auf AWS-Topics gemapped.
 
-Für die Anbindung sind generell 3 Schritte notwendig. Zunächst wird das Delta-Topic abonniert, über welches der RaumfeldSwitch über alles konfigurationsänderungen informiert wird:
+Für die Anbindung sind generell 3 Schritte notwendig. Zunächst wird das Delta-Topic abonniert, über welches der RaumfeldSwitch über alle Konfigurationsänderungen informiert wird:
 <source>
 void subscribeUpdateDelta () {
    //subscript to a topic
@@ -117,7 +117,7 @@ void subscribeUpdateDelta () {
 }
 </source>
 
-Wenn eine Konfigurationsänderung vorgenommen wurde, wird die Funktion ''messageArrivedUpdateDelta'' aufgerufen, welche die Änderung anwendet und im EEPROM sichert:
+Wenn eine Konfigurationsänderung vorgenommen wurde, wird die Funktion ''messageArrivedUpdateDelta'' aufgerufen, welche die Änderung übernimmt und im EEPROM sichert:
 <source>
 void messageArrivedUpdateDelta(MQTT::MessageData& md) {
   MQTT::Message &message = md.message;
@@ -143,7 +143,7 @@ void messageArrivedUpdateDelta(MQTT::MessageData& md) {
 }
 </source>
 
-Anschließend wird mit der Funktion ''sendUpdateDesiredMessage'' die Übernahme der Konfigurationsänderung bestätigt:
+Anschließend wird mit der Funktion ''sendUpdateDesiredMessage'' die Übernahme der Konfigurationsänderung an AWS-IoT bestätigt:
 
 <source>
 
@@ -173,8 +173,8 @@ void sendUpdateDesiredMessage () {
 }
 </source>
 
-=== Initialkonfiguration === 
-Bevor sich der ESP mit der AWS-Cloud verbinden kann muss die WLAN-Konfiguration durch den Benutzer erfolgen. Hierzu wird [https://github.com/tzapu/WiFiManager WifiManager] eingesetzt. Durch den einfachen Befehl wifiManager.autoConnect wird der WLAN-Chip in den AccessPoint-Modus versetzt und erstellt ein WLAN namens ''RaumfeldSwitch''. Verbindet sich ein Benutzer mit dem WLAN, so wird er dank des Captive Portals automatisch auf die Seite weitergeleitet, wo er die WLAN-Zugansdaten eingeben kann, mit welchen der ESP sich verbinden soll. Anschließend wird der AccesPoint-Modus beendet und die Verbindung mit dem WLAN hergestellt.
+=== Konfigurationsmodus === 
+Bevor sich der ESP mit der AWS-Cloud verbinden kann, muss die WLAN-Konfiguration durch den Benutzer erfolgen. Hierzu wird der [https://github.com/tzapu/WiFiManager WifiManager] eingesetzt. Durch den einfachen Befehl <code>wifiManager.autoConnect</code> wird der WLAN-Chip in den AccessPoint-Modus versetzt und erstellt ein WLAN namens ''RaumfeldSwitch''. Verbindet sich ein Benutzer mit dem WLAN, so wird er dank des Captive Portals automatisch auf die Seite weitergeleitet, wo er die WLAN-Zugansdaten eingeben kann, mit welchen der ESP sich verbinden soll. Anschließend wird der AccesPoint-Modus beendet und die Verbindung mit dem WLAN hergestellt.
 
 
 === Ablauf === 
